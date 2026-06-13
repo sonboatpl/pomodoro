@@ -155,7 +155,15 @@ def main():
     print(CLEAR, end="")
     print(f"\n  {BOLD}🍅 Pomodoro Timer{RESET}\n")
 
-    if "--history" in sys.argv or "-h" in sys.argv:
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(f"  사용법: python3 pomodoro.py [작업이름]")
+        print(f"  옵션:")
+        print(f"    --history, --hist  세션 기록 보기")
+        print(f"    -h, --help         도움말 보기")
+        print()
+        return
+
+    if "--history" in sys.argv or "--hist" in sys.argv:
         show_history()
         return
 
